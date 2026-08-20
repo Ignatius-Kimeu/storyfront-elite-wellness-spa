@@ -75,8 +75,14 @@ footer.site .foot-bottom{border-top:1px solid rgba(255,255,255,0.12);margin-top:
 @media (max-width:700px){footer.site .wrap{grid-template-columns:1fr}}
 
 /* whatsapp floating */
-.wa-float{position:fixed;bottom:22px;right:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.22)}
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#00737B;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.22)}
 .wa-float svg{width:30px;height:30px}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .4s ease}
+.splash img{width:84px;height:84px;display:block}
+.splash.splash-hide{opacity:0}
+@media (prefers-reduced-motion: reduce){.splash{transition:none}}
 
 /* reveal */
 .reveal{opacity:1;transform:none}
@@ -162,6 +168,7 @@ footer.site .foot-bottom{border-top:1px solid rgba(255,255,255,0.12);margin-top:
 </style>
 </head>
 <body>
+<div id="splash" class="splash"><img src="data:image/png;base64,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" alt="Elite Wellness Spa"></div>
 
 <header class="site">
   <div class="nav-inner">
@@ -262,6 +269,31 @@ document.addEventListener('DOMContentLoaded',function(){
   var head=document.querySelector('header.site');
   if(toggle){toggle.addEventListener('click',function(){head.classList.toggle('open')})}
 });
+</script>
+
+<script>
+(function(){
+  var splash=document.getElementById('splash');
+  if(!splash)return;
+  var shown=Date.now();
+  var done=false;
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hide(){
+    if(done)return;
+    done=true;
+    var wait=reduceMotion?0:Math.max(0,300-(Date.now()-shown));
+    setTimeout(function(){
+      if(reduceMotion){
+        splash.style.display='none';
+      }else{
+        splash.classList.add('splash-hide');
+        setTimeout(function(){splash.style.display='none'},450);
+      }
+    },wait);
+  }
+  window.addEventListener('load',hide);
+  setTimeout(hide,2500);
+})();
 </script>
 
 </body>
